@@ -79,16 +79,13 @@ Adquisición y Despacho: Lea$e compra el equipo al Proveedor. El Proveedor entre
 Servicio y Cierre: El Cliente paga las cuotas mensuales. Al finalizar, paga la opción de adquisición y recibe la transferencia de propiedad.
 
 ## Alcance por etapas
-
 - Etapa 1: MVP / POC (Alcance Actual)
   - Implementación completa del Happy Path ejecutable de 6 pasos.
   - Microservicios centrales: Solicitudes, Crédito, Compras, Pagos y Notificaciones.
   - Integración con EventBridge, DynamoDB, S3, SQS y SES con datos simulados de scoring.
-
 - Etapa 2: Integración Externa
   - Conexión directa mediante APIs a SUNAT y Burós de Crédito (Equifax / Sentinel).
   - Firma digital de contratos con valor legal (Firma Perú / Onfido).
-
 - Etapa 3: Telemetría e IoT - Integración de GPS e IoT en las máquinas para monitoreo de uso en tiempo real y bloqueo remoto preventiva ante morosidad.
 
 ## Criterios de aceptación

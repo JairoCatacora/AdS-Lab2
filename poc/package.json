@@ -1,0 +1,14 @@
+{
+  "name": "lease-poc",
+  "version": "1.0.0",
+  "description": "POC del Happy Path de Lea$e: skeleton local que simula la arquitectura serverless (Lambda handlers, EventBridge, DynamoDB, S3, SQS+SES) sin desplegar a AWS.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node scripts/happyPath.demo.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

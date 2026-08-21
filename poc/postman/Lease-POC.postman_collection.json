@@ -1,0 +1,277 @@
+{
+  "info": {
+    "_postman_id": "b3f2a6d0-6e6a-4b9a-9d1a-6a4e5c1d7a10",
+    "name": "Lea$e POC - Happy Path",
+    "description": "Colección para probar el POC local de Lea$e (ver poc/README.md). Corre `npm start` en /poc antes de usarla (servidor en http://localhost:3000). Ejecuta las carpetas en orden con el Collection Runner para recorrer el Happy Path de punta a punta; el token y el solicitudId se guardan automáticamente entre requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "solicitudId", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "1. Login (Cognito)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('token', json.token);",
+              "pm.test('Recibió token JWT', () => pm.expect(json.token).to.be.a('string'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ruc\": \"20123456789\",\n  \"rolUsuario\": \"CLIENTE\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+      }
+    },
+    {
+      "name": "2. Crear Solicitud de Financiamiento",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('solicitudId', json.id);",
+              "pm.test('Estado EN_EVALUACION', () => pm.expect(json.estado).to.eql('EN_EVALUACION'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ruc\": \"20123456789\",\n  \"empresaNombre\": \"Constructora Los Andes S.A.C.\",\n  \"email\": \"pedro@losandes.pe\",\n  \"maquinaria\": {\n    \"descripcion\": \"Excavadora CAT 320\",\n    \"proveedorId\": \"PROV-FERREYROS\",\n    \"costo\": 120000\n  },\n  \"plazoMeses\": 6\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/solicitudes", "host": ["{{baseUrl}}"], "path": ["solicitudes"] }
+      }
+    },
+    {
+      "name": "Consultar Estado de Solicitud",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/solicitudes/{{solicitudId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["solicitudes", "{{solicitudId}}"]
+        }
+      }
+    },
+    {
+      "name": "3. Evaluar Riesgo - Aprobar",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Orden de compra emitida en cascada', () => pm.expect(json.estado).to.eql('ORDEN_EMITIDA'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"solicitudId\": \"{{solicitudId}}\",\n  \"decision\": \"APROBADO\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/evaluaciones/aprobar", "host": ["{{baseUrl}}"], "path": ["evaluaciones", "aprobar"] }
+      }
+    },
+    {
+      "name": "5. Confirmar Entrega de Maquinaria",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Estado EQUIPO_ENTREGADO', () => pm.expect(json.estado).to.eql('EQUIPO_ENTREGADO'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"solicitudId\": \"{{solicitudId}}\",\n  \"actaTexto\": \"Acta de entrega firmada por ambas partes.\",\n  \"facturaTexto\": \"Factura E001-000123 por S/ 120,000.00\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/entregas/confirmar", "host": ["{{baseUrl}}"], "path": ["entregas", "confirmar"] }
+      }
+    },
+    {
+      "name": "8. Pagar Cuotas",
+      "item": [
+        {
+          "name": "Pagar Cuota 1",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"solicitudId\": \"{{solicitudId}}\",\n  \"numeroCuota\": 1\n}" },
+            "url": { "raw": "{{baseUrl}}/pagos/cuota", "host": ["{{baseUrl}}"], "path": ["pagos", "cuota"] }
+          }
+        },
+        {
+          "name": "Pagar Cuota 2",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"solicitudId\": \"{{solicitudId}}\",\n  \"numeroCuota\": 2\n}" },
+            "url": { "raw": "{{baseUrl}}/pagos/cuota", "host": ["{{baseUrl}}"], "path": ["pagos", "cuota"] }
+          }
+        },
+        {
+          "name": "Pagar Cuota 3",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"solicitudId\": \"{{solicitudId}}\",\n  \"numeroCuota\": 3\n}" },
+            "url": { "raw": "{{baseUrl}}/pagos/cuota", "host": ["{{baseUrl}}"], "path": ["pagos", "cuota"] }
+          }
+        },
+        {
+          "name": "Pagar Cuota 4",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"solicitudId\": \"{{solicitudId}}\",\n  \"numeroCuota\": 4\n}" },
+            "url": { "raw": "{{baseUrl}}/pagos/cuota", "host": ["{{baseUrl}}"], "path": ["pagos", "cuota"] }
+          }
+        },
+        {
+          "name": "Pagar Cuota 5",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"solicitudId\": \"{{solicitudId}}\",\n  \"numeroCuota\": 5\n}" },
+            "url": { "raw": "{{baseUrl}}/pagos/cuota", "host": ["{{baseUrl}}"], "path": ["pagos", "cuota"] }
+          }
+        },
+        {
+          "name": "Pagar Cuota 6 (última)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Saldo pendiente en 0', () => pm.expect(json.saldoPendiente).to.eql(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"solicitudId\": \"{{solicitudId}}\",\n  \"numeroCuota\": 6\n}" },
+            "url": { "raw": "{{baseUrl}}/pagos/cuota", "host": ["{{baseUrl}}"], "path": ["pagos", "cuota"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9-10. Ejecutar Opción de Adquisición",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Estado FINALIZADO', () => pm.expect(json.estado).to.eql('FINALIZADO'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"solicitudId\": \"{{solicitudId}}\"\n}" },
+        "url": { "raw": "{{baseUrl}}/adquisicion/ejecutar", "host": ["{{baseUrl}}"], "path": ["adquisicion", "ejecutar"] }
+      }
+    },
+    {
+      "name": "Estado Final de la Solicitud",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/solicitudes/{{solicitudId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["solicitudes", "{{solicitudId}}"]
+        }
+      }
+    },
+    {
+      "name": "Auditoría - Eventos EventBridge",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/admin/eventos", "host": ["{{baseUrl}}"], "path": ["admin", "eventos"] }
+      }
+    },
+    {
+      "name": "Auditoría - Dead Letter Queue",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/admin/dlq", "host": ["{{baseUrl}}"], "path": ["admin", "dlq"] }
+      }
+    },
+    {
+      "name": "7. Cron de Cobro de Cuotas (manual)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/admin/cron/cobro-cuotas",
+          "host": ["{{baseUrl}}"],
+          "path": ["admin", "cron", "cobro-cuotas"]
+        }
+      }
+    }
+  ]
+}
