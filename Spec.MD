@@ -64,13 +64,20 @@ Diseñar e implementar una arquitectura de software desacoplada, escalable y bas
 
 ## Flujos principales
 
-[Empresa Cliente] ---> 1. Solicita Financiamiento ---> [Sistema Lea$e]
-|
-[Proveedor] <--- 3. Emite Orden de Compra <--- [2. Evalúa Riesgo y Aprueba]
-|
-v 4. Entrega Maquinaria ---> [Empresa Cliente]
-| 5. Paga Cuotas Periódicas --------+
-| 6. Paga Opción de Adquisición ---> [Sistema Lea$e] ---> 7. Transfiere Titularidad
+```mermaid
+sequenceDiagram
+    actor E as Empresa Cliente
+    participant S as Sistema Lea$e
+    actor P as Proveedor
+
+    E->>S: 1. Solicita Financiamiento
+    S->>S: 2. Evalúa Riesgo y Aprueba
+    S->>P: 3. Emite Orden de Compra
+    P->>E: 4. Entrega Maquinaria
+    E->>S: 5. Paga Cuotas Periódicas
+    E->>S: 6. Paga Opción de Adquisición
+    S->>E: 7. Transfiere Titularidad
+```
 
 Solicitud y Evaluación: El Cliente ingresa RUC y detalles de la maquinaria. El motor de reglas de Lea$e aprueba las condiciones.
 
