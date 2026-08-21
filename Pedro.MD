@@ -1,30 +1,30 @@
-# Perfil de Usuario: Pedro (Empresa Cliente / Solicitante)
+# User Profile: Pedro (Client Company / Applicant)
 
-## Informacion General
-- Nombre: Pedro Espinoza
-- Cargo: Gerente de Operaciones y Finanzas
-- Empresa: Constructora S.A
-- Sector: Construcción e Infraestructura en Perú
+## General Information
+- Name: Pedro Espinoza
+- Position: Operations and Finance Manager
+- Company: Constructora S.A
+- Sector: Construction and Infrastructure in Peru
 
-## Perfil y Contexto
-Administra los presupuestos de maquinaria para proyectos de licitación pública y privada. Su empresa suele ganar licitaciones con plazos de ejecución de 12 a 36 meses. El problema principal es que los contratos de obra le pagan contra valorizaciones mensuales o al finalizar hitos, pero necesita desplegar excavadoras, volquetes y cargadores frontales desde el inicio.
+## Profile and Context
+He manages the machinery budgets for public and private tender projects. His company typically wins tenders with execution terms of 12 to 36 months. The main problem is that construction contracts pay him against monthly valuations or upon completing milestones, but he needs to deploy excavators, dump trucks, and front loaders from the start.
 
 ## Pain Points
-- Falta de Liquidez: Comprar la maquinaria al contado agotaría el capital de trabajo necesario para la nómina y los insumos del proyecto.
-- Evaluaciones bancarias lentas: Los bancos tradicionales demoran entre 3 y 6 semanas en procesar una solicitud de leasing, haciendo que pierda los plazos contractuales de la obra.
-- Falta de visibilidad: No sabe en qué etapa está su evaluación de crédito o cuándo se despachará la máquina a la obra.
-- Trámites presenciales complejos: Pérdida de tiempo en firmas notariales e intercambio físico de documentos de evaluación.
+- Lack of liquidity: Buying the machinery outright would deplete the working capital needed for payroll and project supplies.
+- Slow bank evaluations: Traditional banks take between 3 and 6 weeks to process a leasing request, causing him to miss the project's contractual deadlines.
+- Lack of visibility: He doesn't know what stage his credit evaluation is at or when the machine will be dispatched to the site.
+- Complex in-person procedures: Time lost on notarial signatures and physical exchange of evaluation documents.
 
-## Necesidades e Historia de Usuario
-Solicitar financiamiento digital de maquinaria pesada ingresando el RUC de mi empresa y la cotización del proveedor, para obtener una aprobación de leasing en menos de 24 horas y desplegar los equipos a la obra a tiempo sin congelar mi capital de trabajo.
+## Needs and User Story
+Request digital financing for heavy machinery by entering my company's RUC and the supplier's quote, in order to obtain leasing approval in under 24 hours and deploy the equipment to the site on time without freezing my working capital.
 
-## Flujo de Interacción con Lea$e
-- Autenticación: Inicia sesión en el Portal Web de Lea$e mediante Amazon Cognito.
-- Solicitud de Leasing: Ingresa el RUC de la empresa, sube la cotización de la maquinaria emitida por el proveedor y especifica el plazo deseado.
-- Firma y Confirmación: Recibe notificación de aprobación, revisa la tabla de amortización de cuotas y acepta el contrato.
-- Pago y Control: Paga las cuotas mensuales a través del portal y, al completar el contrato, ejerce la opción de adquisición para recibir la transferencia legal de la máquina.
+## Interaction Flow with Lea$e
+- Authentication: Logs into the Lea$e Web Portal via Amazon Cognito.
+- Leasing Request: Enters the company's RUC, uploads the machinery quote issued by the supplier, and specifies the desired term.
+- Signature and Confirmation: Receives an approval notification, reviews the installment amortization table, and accepts the contract.
+- Payment and Control: Pays the monthly installments through the portal and, upon completing the contract, exercises the purchase option to receive the legal transfer of the machine.
 
-## Criterios de Aceptacion del Usuario
-- La plataforma le permite adjuntar documentos en PDF/imágenes mediante URLs pre-firmadas en S3 de forma rápida y segura.
-- Puede consultar el estado de su solicitud en tiempo real (En Evaluación, Aprobado, Orden emitida, Equipo Entregado y otros estados).
-- Recibe notificaciones automáticas por correo electrónico (vía SES) con cada cambio de estado de su leasing.
+## User Acceptance Criteria
+- The platform allows him to attach documents in PDF/image format via pre-signed S3 URLs quickly and securely.
+- He can check the status of his request in real time (Under Evaluation, Approved, Order Issued, Equipment Delivered, and other statuses).
+- He receives automatic email notifications (via SES) with every status change of his lease.

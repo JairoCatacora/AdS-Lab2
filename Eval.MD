@@ -1,129 +1,129 @@
-# EVAL — Lea$e (SPEC + Personas vs. Enunciado)
+# EVAL — Lea$e (SPEC + Personas vs. Assignment)
 
-## Objetivo del EVAL
-Validar, con criterios verificables (no opiniones), que **Spec.MD** y las tres personas (**Pedro.MD**, **Carlos.MD**, **Julia.MD**) cumplen lo pedido en el enunciado del Caso de Estudio #2 ("Lea$e"): estructura del SPEC TEMPLATE, Happy Path de 6 pasos, ecosistema Cliente/Proveedor/Analista, y trazabilidad entre pain points y necesidades de usuario.
+## EVAL Objective
+Validate, using verifiable criteria (not opinions), that **Spec.MD** and the three personas (**Pedro.MD**, **Carlos.MD**, **Julia.MD**) meet what is requested in the Case Study #2 assignment ("Lea$e"): SPEC TEMPLATE structure, 6-step Happy Path, Client/Supplier/Analyst ecosystem, and traceability between pain points and user needs.
 
-Meta del curso: resultado positivo, aproximado a **8/10**.
+Course goal: a positive result, close to **8/10**.
 
 ---
 
-## 1. Checklist estructural del SPEC TEMPLATE
+## 1. SPEC TEMPLATE structural checklist
 
-| Sección requerida (enunciado) | ¿Presente en Spec.MD? | Observación |
+| Required section (assignment) | Present in Spec.MD? | Observation |
 |---|---|---|
-| Resumen | ✅ | Completo, define Lea$e y su propuesta de valor (líneas 3-4). |
-| Problema | ✅ | Lista 4 pain points de mercado (líneas 8-13). |
-| Objetivo | ✅ | Incluye metas medibles (SLA < 24h) (líneas 16-22). |
-| Fuera del objetivo (out of scope) | ✅ | 4 exclusiones claras (líneas 24-28). |
-| Conceptos clave de producto | ⚠️ | Definido dos veces con distinto nivel de detalle (línea 31 vs. líneas 71-90) — ver hallazgo H1. |
-| Usuarios y sus necesidades (Pedro/Carlos/Julia) | ✅ | Los 3 archivos existen, están enlazados y siguen el mismo formato. |
-| Decisiones claves de producto | ✅ | 5 decisiones de arquitectura serverless/event-driven (líneas 130-140). |
-| Experiencia de usuario esperada | ✅ | 3 portales, uno por persona (Cliente, Proveedor, Analista) (líneas 142-148). |
-| Flujos principales | ✅ | Diagrama + narrativa (líneas 150-168). |
-| Alcance por etapas | ✅ | 3 etapas: POC, Integración Externa, Telemetría/IoT (líneas 170-188). |
-| Criterios de aceptación | ✅ | 4 criterios verificables (líneas 190-196). |
+| Summary | ✅ | Complete, defines Lea$e and its value proposition (lines 3-4). |
+| Problem | ✅ | Lists 4 market pain points (lines 8-13). |
+| Objective | ✅ | Includes measurable goals (SLA < 24h) (lines 16-22). |
+| Out of scope | ✅ | 4 clear exclusions (lines 24-28). |
+| Key product concepts | ⚠️ | Defined twice with different levels of detail (line 31 vs. lines 71-90) — see finding H1. |
+| Users and their needs (Pedro/Carlos/Julia) | ✅ | All 3 files exist, are linked, and follow the same format. |
+| Key product decisions | ✅ | 5 serverless/event-driven architecture decisions (lines 130-140). |
+| Expected user experience | ✅ | 3 portals, one per persona (Client, Supplier, Analyst) (lines 142-148). |
+| Main flows | ✅ | Diagram + narrative (lines 150-168). |
+| Scope by stage | ✅ | 3 stages: POC, External Integration, Telemetry/IoT (lines 170-188). |
+| Acceptance criteria | ✅ | 4 verifiable criteria (lines 190-196). |
 
-**Score parcial: 9/10** — todas las secciones existen y tienen contenido sustantivo; se descuenta un punto por duplicación de contenido (ver H1).
+**Partial score: 9/10** — all sections exist and have substantive content; one point deducted for duplicated content (see H1).
 
 ---
 
-## 2. Happy Path: enunciado vs. Spec.MD
+## 2. Happy Path: assignment vs. Spec.MD
 
-| # | Paso (enunciado, diagrama PDF) | ¿Está en Spec.MD? |
+| # | Step (assignment, PDF diagram) | Is it in Spec.MD? |
 |---|---|---|
-| 1 | Empresa → Proveedor: Solicitar maquinaria | ✅ (línea 76) |
-| 2 | Empresa → Lease Company: Solicitar financiamiento | ✅ (línea 78) |
-| 3 | Lease Company → Proveedor: Compra el equipo | ✅ (línea 80) |
-| 4 | Proveedor → Empresa: Se entrega el equipo | ✅ (línea 82) |
-| 5 | Empresa → Lease Company: Paga cuotas | ✅ (línea 84) |
-| 6 | Empresa → Lease Company: Pago total / opción de adquisición | ✅ (línea 86) |
+| 1 | Company → Supplier: Request machinery | ✅ (line 76) |
+| 2 | Company → Lease Company: Request financing | ✅ (line 78) |
+| 3 | Lease Company → Supplier: Buys the equipment | ✅ (line 80) |
+| 4 | Supplier → Company: The equipment is delivered | ✅ (line 82) |
+| 5 | Company → Lease Company: Pays installments | ✅ (line 84) |
+| 6 | Company → Lease Company: Full payment / purchase option | ✅ (line 86) |
 
-**Hallazgo H2 (inconsistencia menor):** el Spec titula esto "Flujo Feliz de 6 Pasos" (línea 74), pero el diagrama de "Flujos principales" (líneas 150-168) enumera un **7mo paso** ("Transfiere Titularidad") como evento separado del pago de la opción de adquisición. No es un error de fondo — es coherente con el negocio (primero se paga, luego se transfiere la propiedad) — pero el conteo "6 pasos" debería actualizarse a 7, o aclararse que el paso 7 es una consecuencia automática del paso 6, no un paso adicional del usuario.
+**Finding H2 (minor inconsistency):** the Spec titles this the "6-Step Happy Path" (line 74), but the "Main Flows" diagram (lines 150-168) lists a **7th step** ("Transfers Ownership") as an event separate from the purchase option payment. This is not a substantive error — it is consistent with the business logic (payment happens first, then ownership is transferred) — but the "6 steps" count should be updated to 7, or it should be clarified that step 7 is an automatic consequence of step 6, not an additional user step.
 
-**Score parcial: 8/10**
+**Partial score: 8/10**
 
 ---
 
-## 3. Cobertura de Pain Points por persona
+## 3. Pain Point coverage per persona
 
-| Pain point (Problema, Spec.MD líneas 8-13) | Persona que lo direcciona | ¿Cubierto? |
+| Pain point (Problem, Spec.MD lines 8-13) | Persona who addresses it | Covered? |
 |---|---|---|
-| Descalce de flujos de caja | Pedro.MD (líneas 15, 19) | ✅ |
-| Altos costos de capital (CapEx) | Pedro.MD (línea 19) | ✅ |
-| Aprobaciones lentas e inflexibles | Pedro.MD (línea 21) + Julia.MD (SLA < 24h, línea 15) | ✅ |
-| Desconexión con Proveedores | Carlos.MD (líneas 19, 23) | ✅ |
+| Cash flow mismatch | Pedro.MD (lines 15, 19) | ✅ |
+| High capital costs (CapEx) | Pedro.MD (line 19) | ✅ |
+| Slow and inflexible approvals | Pedro.MD (line 21) + Julia.MD (SLA < 24h, line 15) | ✅ |
+| Disconnection from Suppliers | Carlos.MD (lines 19, 23) | ✅ |
 
-Los 4 pain points del problema tienen al menos una persona que los sufre y una necesidad/historia de usuario que los resuelve. Julia.MD además cierra el ecosistema mencionado en el Objetivo ("Integrar a Clientes, Proveedores y Analistas de Crédito", línea 20).
+All 4 problem pain points have at least one persona who suffers from them and a need/user story that resolves them. Julia.MD also closes the ecosystem mentioned in the Objective ("Integrate Clients, Suppliers, and Credit Analysts", line 20).
 
-**Score parcial: 10/10**
+**Partial score: 10/10**
 
 ---
 
-## 4. Calidad y consistencia de las personas
+## 4. Persona quality and consistency
 
-| Criterio | Pedro.MD | Carlos.MD | Julia.MD |
+| Criterion | Pedro.MD | Carlos.MD | Julia.MD |
 |---|---|---|---|
-| Perfil + info general | ✅ | ✅ | ✅ |
-| Pain points explícitos | ✅ (4) | ✅ (3) | ✅ (3) |
-| Historia de usuario formato "Como... quiero... para..." | ✅ | ✅ | ✅ |
-| Flujo de interacción con Lea$e (pasos numerados) | ✅ (4 pasos) | ✅ (4 pasos) | ✅ (4 pasos) |
-| Criterios de aceptación propios | ✅ (3) | ✅ (3) | ✅ (3) |
-| Alineado a un rol del Happy Path | Cliente (pasos 2,5,6) | Proveedor (pasos 1,3,4) | Analista (paso 2 interno) |
+| Profile + general info | ✅ | ✅ | ✅ |
+| Explicit pain points | ✅ (4) | ✅ (3) | ✅ (3) |
+| User story in "As... I want... so that..." format | ✅ | ✅ | ✅ |
+| Interaction flow with Lea$e (numbered steps) | ✅ (4 steps) | ✅ (4 steps) | ✅ (4 steps) |
+| Own acceptance criteria | ✅ (3) | ✅ (3) | ✅ (3) |
+| Aligned to a Happy Path role | Client (steps 2,5,6) | Supplier (steps 1,3,4) | Analyst (internal step 2) |
 
-Las tres personas usan exactamente la misma plantilla, lo cual facilita compararlas y da consistencia al documento. No hay huecos de formato entre ellas.
+All three personas use exactly the same template, which makes them easy to compare and gives the document consistency. There are no format gaps between them.
 
-**Score parcial: 9/10** (se descuenta un punto porque ninguna persona valida explícitamente el criterio de aceptación técnico "< 200ms" del Spec ni el rol de auditoría/DLQ — son criterios de sistema, no de usuario, así que es un gap menor y opcional).
+**Partial score: 9/10** (one point deducted because no persona explicitly validates the Spec's technical acceptance criterion "< 200ms" nor the audit/DLQ role — these are system criteria, not user criteria, so this is a minor, optional gap).
 
 ---
 
-## 5. Decisiones de arquitectura vs. necesidades de las personas
+## 5. Architecture decisions vs. persona needs
 
-| Decisión (Spec.MD líneas 130-140) | Necesidad de persona que resuelve |
+| Decision (Spec.MD lines 130-140) | Persona need it resolves |
 |---|---|
-| Serverless AWS (API Gateway + Lambda + DynamoDB) | Objetivo de SLA < 24h (Pedro, Julia) |
-| EventBridge (lease-events) | Trazabilidad de estado que pide Pedro (línea 102) |
-| Fan-Out SQS + SES + DLQ | Notificaciones automáticas que pide Pedro (línea 49 en Pedro.MD) |
-| EventBridge Scheduler (cuotas/cobranza) | Motor de cobranza automatizado que pide Julia (línea 128 en Julia.MD) |
-| S3 con URLs pre-firmadas | Carga digital de documentos que piden Pedro y Carlos |
+| Serverless AWS (API Gateway + Lambda + DynamoDB) | SLA < 24h objective (Pedro, Julia) |
+| EventBridge (lease-events) | Status traceability requested by Pedro (line 102) |
+| Fan-Out SQS + SES + DLQ | Automatic notifications requested by Pedro (line 49 in Pedro.MD) |
+| EventBridge Scheduler (installments/collections) | Automated collections engine requested by Julia (line 128 in Julia.MD) |
+| S3 with pre-signed URLs | Digital document upload requested by Pedro and Carlos |
 
-Cada decisión de arquitectura tiene trazabilidad directa a una necesidad de usuario documentada. Buena señal de que el diseño no es especulativo.
+Every architecture decision has direct traceability to a documented user need. A good sign that the design is not speculative.
 
-**Score parcial: 9/10**
-
----
-
-## 6. Consistencia interna del documento (formato)
-
-**Hallazgo H1 (duplicación estructural):** Spec.MD contiene dos versiones superpuestas:
-- Líneas 1-55: un borrador/outline con secciones **vacías** (Usuarios y sus necesidades solo referencia los 3 archivos sin contenido, Decisiones/Experiencia/Flujos/Alcance/Criterios están en blanco).
-- Líneas 56-198: el contenido completo real, bajo el encabezado "SPEC TEMPLATE: Arquitectura y Especificación de Producto - Lea$e", que repite todos los títulos y sí los desarrolla.
-
-Esto no afecta el contenido (todo lo pedido está presente), pero un lector que se detenga en la línea 55 creería que el documento está incompleto. **Recomendación:** eliminar el borrador (líneas 1-55) y dejar solo la versión desarrollada, o fusionar ambos en un único flujo sin repetir encabezados.
-
-**Score parcial: 6/10**
+**Partial score: 9/10**
 
 ---
 
-## Score Final
+## 6. Internal document consistency (format)
 
-| Categoría | Peso | Score | Ponderado |
+**Finding H1 (structural duplication):** Spec.MD contains two overlapping versions:
+- Lines 1-55: a draft/outline with **empty** sections (Users and their needs only references the 3 files with no content, Decisions/Experience/Flows/Scope/Criteria are blank).
+- Lines 56-198: the actual full content, under the heading "SPEC TEMPLATE: Lea$e Architecture and Product Specification," which repeats all the titles and does develop them.
+
+This does not affect the content (everything requested is present), but a reader who stops at line 55 would believe the document is incomplete. **Recommendation:** remove the draft (lines 1-55) and keep only the developed version, or merge both into a single flow without repeating headings.
+
+**Partial score: 6/10**
+
+---
+
+## Final Score
+
+| Category | Weight | Score | Weighted |
 |---|---|---|---|
-| Estructura del SPEC TEMPLATE | 20% | 9 | 1.8 |
-| Happy Path (enunciado vs spec) | 20% | 8 | 1.6 |
-| Cobertura de pain points por persona | 20% | 10 | 2.0 |
-| Calidad/consistencia de personas | 15% | 9 | 1.35 |
-| Trazabilidad decisiones ↔ necesidades | 15% | 9 | 1.35 |
-| Consistencia interna del documento | 10% | 6 | 0.6 |
+| SPEC TEMPLATE structure | 20% | 9 | 1.8 |
+| Happy Path (assignment vs. spec) | 20% | 8 | 1.6 |
+| Pain point coverage per persona | 20% | 10 | 2.0 |
+| Persona quality/consistency | 15% | 9 | 1.35 |
+| Decision ↔ need traceability | 15% | 9 | 1.35 |
+| Internal document consistency | 10% | 6 | 0.6 |
 
-## **Resultado global: 8.7 / 10 ✅**
+## **Overall Result: 8.7 / 10 ✅**
 
-Cumple el umbral de "resultados positivos o aproximados a 8/10" pedido en Entregables del enunciado.
+Meets the "positive results, close to 8/10" threshold requested in the assignment's Deliverables.
 
 ---
 
-## Recomendaciones antes de pasar al POC
+## Recommendations before moving to the POC
 
-1. **(Prioridad alta)** Eliminar la duplicación de Spec.MD (H1): quedarse con una sola versión de cada sección.
-2. **(Prioridad media)** Resolver la inconsistencia "6 pasos" vs. 7 flechas en el diagrama (H2): aclarar si la transferencia de titularidad es el paso 6 o un paso 7 derivado.
-3. **(Prioridad baja)** Agregar en "Conceptos clave de producto" una única definición consolidada (fusionar línea 31 con líneas 71-90).
-4. **(Opcional)** Si el POC va a medir el criterio "< 200ms", considerar agregar ese dato como parte de los criterios de aceptación de al menos una persona (Julia, por el dashboard de aprobación).
+1. **(High priority)** Remove the Spec.MD duplication (H1): keep a single version of each section.
+2. **(Medium priority)** Resolve the "6 steps" vs. 7 arrows inconsistency in the diagram (H2): clarify whether the ownership transfer is step 6 or a derived step 7.
+3. **(Low priority)** Add a single consolidated definition under "Key product concepts" (merge line 31 with lines 71-90).
+4. **(Optional)** If the POC is going to measure the "< 200ms" criterion, consider adding that data point as part of the acceptance criteria of at least one persona (Julia, for the approval dashboard).

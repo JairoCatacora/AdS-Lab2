@@ -1,102 +1,102 @@
 # Lab 02
 
-## Resumen
+## Summary
 
-Lea$e es una plataforma nativa en la nube de leasing de maquinaria pesada y equipos, permite resolver la brecha de liquidez de pequeñas, medianas y grandes empresas (PYMES y Corporativas) al facilitarles la adquisición de maquinaria requerida para sus proyectos sin comprometer el capital de trabajo. Mediante una arquitectura orientada a eventos y microservicios serverless, Lea$e automatiza la evaluación crediticia, la emisión de las órdenes de compra a proveedores, el recaudo de las cuotas y la transferencia final de propiedad de los activos.
+Lea$e is a cloud-native heavy machinery and equipment leasing platform that helps close the liquidity gap for small, medium, and large companies (SMEs and Corporates) by making it easier for them to acquire the machinery required for their projects without tying up working capital. Through an event-driven architecture and serverless microservices, Lea$e automates credit evaluation, the issuance of purchase orders to suppliers, installment collection, and the final transfer of asset ownership.
 
-## Problema
+## Problem
 
-En Perú, las empresas de sectores intensivos en capital (construcción, minería, agricultura, logística) enfrentan barreras financieras críticas:
+In Peru, companies in capital-intensive sectors (construction, mining, agriculture, logistics) face critical financial barriers:
 
-- Descalce de flujos de caja: Los clientes pagan al finalizar los proyectos o por hitos, lo que impide a la empresa contratista comprar las máquinas al inicio.
-- Altos costos de capital: La compra directa exige un desembolso inmediato elevado de liquidez.
-- Aprobaciones lentas e inflexibles: El leasing bancario tradicional toma semanas debido al papeleo manual y la evaluación de riesgos no digitalizada.
-- Desconexión con Proveedores: Los proveedores de maquinaria no disponen de una vía digital e integrada para cerrar ventas financiadas de manera inmediata.
+- Cash flow mismatch: Clients pay at the end of projects or by milestone, preventing the contracting company from purchasing machines upfront.
+- High capital costs: Direct purchase requires a large, immediate cash outlay.
+- Slow and inflexible approvals: Traditional bank leasing takes weeks due to manual paperwork and non-digitized risk assessment.
+- Disconnection from Suppliers: Machinery suppliers lack a digital, integrated channel to close financed sales immediately.
 
-## Objetivo
+## Objective
 
-Diseñar e implementar una arquitectura de software desacoplada, escalable y basada en eventos que automatice el ciclo de vida completo del arrendamiento financiero:
+Design and implement a decoupled, scalable, event-based software architecture that automates the complete lifecycle of financial leasing:
 
-- Reducir tiempos de evaluación: Disminuir el SLA de aprobación de crédito de semanas a menos de 24 horas.
-- Conectar el ecosistema: Integrar a Clientes, Proveedores y Analistas de Crédito en la plataforma digital.
-- Garantizar trazabilidad y cumplimiento: Asegurar el seguimiento de órdenes de compra, actas de entrega, cronogramas de pago y transferencia legal de titularidad.
-- Desarrollar una POC: Implementar el Happy Path ejecutable que cubra las 6 etapas del leasing.
+- Reduce evaluation times: Cut the credit approval SLA from weeks to under 24 hours.
+- Connect the ecosystem: Integrate Clients, Suppliers, and Credit Analysts into the digital platform.
+- Ensure traceability and compliance: Guarantee tracking of purchase orders, delivery certificates, payment schedules, and legal transfer of ownership.
+- Develop a POC: Implement an executable Happy Path covering the 6 stages of leasing.
 
-## Fuera del objetivo (out of scope)
+## Out of Scope
 
-- Logística de transporte físico, despacho y mantenimiento técnico de la maquinaria (responsabilidad directa del Proveedor).
-- Suscripción directa y gestión de siniestros de pólizas de seguro (gestionado mediante aseguradoras asociadas).
-- Subasta o reventa en mercado secundario de maquinaria recuperada por impago.
-- Financiamiento B2C a personas naturales (foco exclusivo en personas jurídicas B2B).
+- Physical transport logistics, dispatch, and technical maintenance of machinery (direct responsibility of the Supplier).
+- Direct subscription and claims management for insurance policies (handled by partner insurers).
+- Auction or resale in the secondary market of machinery repossessed for non-payment.
+- B2C financing to natural persons (exclusive focus on B2B legal entities).
 
-## Conceptos clave de producto
+## Key Product Concepts
 
-- Leasing Financiero: Contrato mediante el cual Lea$e adquiere una máquina a un Proveedor para ceder su uso a una Empresa cliente a cambio del pago de cuotas periódicas.
-- Happy Path de 6 Pasos:
-  - Solicitud de Maquinaria: Empresa $\rightarrow$ Proveedor.
-  - Solicitud de Financiamiento: Empresa $\rightarrow$ Lea$e$.
-  - Compra de Maquinaria: Lea$e \rightarrow$ Proveedor.
-  - Entrega de Maquinaria: Proveedor $\rightarrow$ Empresa.
-  - Pago de Cuotas: Empresa $\rightarrow$ Lea$e$.
-  - Opción de Adquisición: Empresa $\rightarrow$ Lea$e$ (Transferencia de propiedad).
-  - Opción de Adquisición: Pago final pactado al terminar el contrato de cuotas que otorga la propiedad legal del activo al cliente.
-- Arquitectura Orientada a Eventos: Cambio de estado del sistema comunicado de forma asíncrona mediante un bus de eventos.
+- Financial Leasing: A contract through which Lea$e acquires a machine from a Supplier to grant its use to a client Company in exchange for periodic installment payments.
+- 6-Step Happy Path:
+  - Machinery Request: Company $\rightarrow$ Supplier.
+  - Financing Request: Company $\rightarrow$ Lea$e$.
+  - Machinery Purchase: Lea$e \rightarrow$ Supplier.
+  - Machinery Delivery: Supplier $\rightarrow$ Company.
+  - Installment Payment: Company $\rightarrow$ Lea$e$.
+  - Purchase Option: Company $\rightarrow$ Lea$e$ (Ownership transfer).
+  - Purchase Option: Final agreed payment at the end of the installment contract that grants legal ownership of the asset to the client.
+- Event-Driven Architecture: System state changes communicated asynchronously via an event bus.
 
-## Usuarios y sus necesidades
+## Users and Their Needs
 
 - [Pedro.MD](Pedro.MD)
 - [Carlos.MD](Carlos.MD)
 - [Julia.MD](Julia.MD)
 
-## Decisiones claves de producto
+## Key Product Decisions
 
-- Arquitectura Serverless en AWS: Uso de API Gateway, AWS Lambda y DynamoDB para reducir costos operativos, escalar automáticamente y pagar solo por uso.
-- Desacoplamiento con Bus de Eventos: Implementación de AWS EventBridge (lease-events) para comunicar los microservicios de Solicitudes, Riesgo, Compras y Pagos.
-- Resiliencia en Notificaciones: Patrón Fan-Out con AWS SQS y AWS SES, respaldado por una Cola de Mensajes Muertos (DLQ) para garantizar la entrega de correos institucionales.
-- Motor de Facturación Programado: EventBridge Scheduler ejecutando cronjobs diarios/mensuales para la generación de cuotas y alertas de cobranza.
-- Gestión Segura de Documentos: Uso de Amazon S3 con URLs pre-firmadas para la carga segura de facturas, contratos y actas de recepción de activos.
+- Serverless Architecture on AWS: Use of API Gateway, AWS Lambda, and DynamoDB to reduce operating costs, scale automatically, and pay only for usage.
+- Decoupling with an Event Bus: Implementation of AWS EventBridge (lease-events) to communicate the Requests, Risk, Purchasing, and Payments microservices.
+- Notification Resilience: Fan-Out pattern with AWS SQS and AWS SES, backed by a Dead Letter Queue (DLQ) to guarantee delivery of institutional emails.
+- Scheduled Billing Engine: EventBridge Scheduler running daily/monthly cronjobs for installment generation and collection alerts.
+- Secure Document Management: Use of Amazon S3 with pre-signed URLs for the secure upload of invoices, contracts, and asset receipt certificates.
 
-## Experiencia de usuario esperada
+## Expected User Experience
 
-- Portal del Cliente: Aplicación web donde la empresa solicita el leasing, consulta su Scoring crediticio, acepta el contrato digitalmente y paga sus cuotas.
-- Portal del Proveedor: Panel donde el vendedor recibe la orden de compra, confirma la entrega de la maquinaria y adjunta la evidencia física/digital.
-- Workstation del Analista: Dashboard administrativo de aprobación de riesgos, monitoreo del portafolio y emisión de títulos de propiedad.
+- Client Portal: Web application where the company requests the lease, checks its credit Scoring, digitally accepts the contract, and pays its installments.
+- Supplier Portal: Panel where the seller receives the purchase order, confirms machinery delivery, and attaches physical/digital evidence.
+- Analyst Workstation: Administrative dashboard for risk approval, portfolio monitoring, and issuance of ownership titles.
 
-## Flujos principales
+## Main Flows
 
 ```mermaid
 sequenceDiagram
-    actor E as Empresa Cliente
-    participant S as Sistema Lea$e
-    actor P as Proveedor
+    actor E as Client Company
+    participant S as Lea$e System
+    actor P as Supplier
 
-    E->>S: 1. Solicita Financiamiento
-    S->>S: 2. Evalúa Riesgo y Aprueba
-    S->>P: 3. Emite Orden de Compra
-    P->>E: 4. Entrega Maquinaria
-    E->>S: 5. Paga Cuotas Periódicas
-    E->>S: 6. Paga Opción de Adquisición
-    S->>E: 7. Transfiere Titularidad
+    E->>S: 1. Requests Financing
+    S->>S: 2. Evaluates Risk and Approves
+    S->>P: 3. Issues Purchase Order
+    P->>E: 4. Delivers Machinery
+    E->>S: 5. Pays Periodic Installments
+    E->>S: 6. Pays Purchase Option
+    S->>E: 7. Transfers Ownership
 ```
 
-Solicitud y Evaluación: El Cliente ingresa RUC y detalles de la maquinaria. El motor de reglas de Lea$e aprueba las condiciones.
+Request and Evaluation: The Client enters the RUC and machinery details. Lea$e's rules engine approves the terms.
 
-Adquisición y Despacho: Lea$e compra el equipo al Proveedor. El Proveedor entrega la máquina al Cliente y sube el Acta a S3.
+Acquisition and Dispatch: Lea$e purchases the equipment from the Supplier. The Supplier delivers the machine to the Client and uploads the Certificate to S3.
 
-Servicio y Cierre: El Cliente paga las cuotas mensuales. Al finalizar, paga la opción de adquisición y recibe la transferencia de propiedad.
+Service and Closing: The Client pays the monthly installments. At the end, it pays the purchase option and receives the transfer of ownership.
 
-## Alcance por etapas
-- Etapa 1: MVP / POC (Alcance Actual)
-  - Implementación completa del Happy Path ejecutable de 6 pasos.
-  - Microservicios centrales: Solicitudes, Crédito, Compras, Pagos y Notificaciones.
-  - Integración con EventBridge, DynamoDB, S3, SQS y SES con datos simulados de scoring.
-- Etapa 2: Integración Externa
-  - Conexión directa mediante APIs a SUNAT y Burós de Crédito (Equifax / Sentinel).
-  - Firma digital de contratos con valor legal (Firma Perú / Onfido).
-- Etapa 3: Telemetría e IoT - Integración de GPS e IoT en las máquinas para monitoreo de uso en tiempo real y bloqueo remoto preventiva ante morosidad.
+## Scope by Stage
+- Stage 1: MVP / POC (Current Scope)
+  - Full implementation of the executable 6-step Happy Path.
+  - Core microservices: Requests, Credit, Purchasing, Payments, and Notifications.
+  - Integration with EventBridge, DynamoDB, S3, SQS, and SES with simulated scoring data.
+- Stage 2: External Integration
+  - Direct API connection to SUNAT and Credit Bureaus (Equifax / Sentinel).
+  - Legally binding digital contract signing (Firma Perú / Onfido).
+- Stage 3: Telemetry and IoT - Integration of GPS and IoT in the machines for real-time usage monitoring and preventive remote lockout for delinquency.
 
-## Criterios de aceptación
-- Ejecución del Flujo Feliz: El sistema procesa exitosamente una solicitud desde el registro inicial, evaluación, generación de orden, confirmación de entrega, pago de cuota, hasta la transferencia de titularidad.
-- Respuesta Eficiente de API: Las peticiones REST (API Gateway + Lambda) responden en $< 200\text{ ms}$.
-- Tolerancia a Fallos: Los errores en notificaciones no detienen las transacciones financieras y se redirigen a la DLQ.
-- Persistencia e Integridad: Todos los eventos quedan auditados en DynamoDB y publicados en el EventBus correspondiente.
+## Acceptance Criteria
+- Happy Path Execution: The system successfully processes a request from initial registration, evaluation, order generation, delivery confirmation, installment payment, through to the transfer of ownership.
+- Efficient API Response: REST requests (API Gateway + Lambda) respond in $< 200\text{ ms}$.
+- Fault Tolerance: Notification errors do not halt financial transactions and are redirected to the DLQ.
+- Persistence and Integrity: All events are audited in DynamoDB and published on the corresponding EventBus.

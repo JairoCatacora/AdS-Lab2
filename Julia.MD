@@ -1,29 +1,29 @@
-# Perfil de Usuario: Julia (Analista de Credito y Riesgo en Lea$e)
+# User Profile: Julia (Credit and Risk Analyst at Lea$e)
 
-## Informacion General
-- Nombre: Julia Ramos
-- Cargo: Analista Senior de Riesgo Crediticio y Operaciones
-- Empresa: Lea$e Company
-- Sector: Arrendamiento Financiero
+## General Information
+- Name: Julia Ramos
+- Position: Senior Credit Risk and Operations Analyst
+- Company: Lea$e Company
+- Sector: Financial Leasing
 
-## Perfil y Contexto
-Se encarga de analizar la salud financiera de las empresas solicitantes, calcular el scoring crediticio, validar que la maquinaria tenga valor de reventa adecuado y autorizar las operaciones de leasing. Busca minimizar la tasa de morosidad de la cartera manteniendo un tiempo de respuesta (SLA) inferior a 24 horas.
+## Profile and Context
+She analyzes the financial health of applicant companies, calculates the credit scoring, validates that the machinery has adequate resale value, and authorizes leasing operations. She seeks to minimize the portfolio's default rate while maintaining a response time (SLA) of under 24 hours.
 
 ## Pain Points
-- Análisis manual de riesgo: Pérdida de tiempo consultando manualmente en múltiples plataformas (SUNAT, Burós de crédito, Infocorp).
-- Falta de trazabilidad de pagos: Ineficiencia para identificar qué clientes están al día y cuáles tienen cuotas vencidas.
-- Dificultad en el cierre contractual: Procesos complejos para emitir las cartas de transferencia de propiedad al finalizar el arrendamiento.
+- Manual risk analysis: Time lost manually checking multiple platforms (SUNAT, credit bureaus, Infocorp).
+- Lack of payment traceability: Inefficiency in identifying which clients are up to date and which have overdue installments.
+- Difficulty in contractual closing: Complex processes to issue the property transfer letters at the end of the lease.
 
-## Necesidades e Historia de Usuario
-Disponer de un motor automatizado de evaluación de riesgo y un tablero de control unificado, para tomar decisiones de aprobación de crédito en minutos, monitorear el recaudo de cuotas y gestionar la transferencia de titularidad al vencer el contrato.
+## Needs and User Story
+Have an automated risk evaluation engine and a unified control dashboard, in order to make credit approval decisions in minutes, monitor installment collection, and manage the transfer of ownership when the contract expires.
 
-## Flujo de Interacción con Lea$e
-- Evaluación de Solicitudes: Revisa las solicitudes entrantes en la Workstation de Analista con el scoring precalculado automáticamente por el servicio de evaluación.
-- Aprobación o Rechazo: Aprueba la solicitud o ajusta la tasa/cuota inicial de acuerdo con el perfil del cliente.
-- Monitoreo de Cartera: Monitorea los eventos de pagos de cuotas ejecutados por el motor de cobranza programado (EventBridge Scheduler).
-- Transferencia de Titularidad: Valida el pago del valor residual (opción de adquisición) y autoriza la emisión de la constancia de transferencia legal del activo.
+## Interaction Flow with Lea$e
+- Request Evaluation: Reviews incoming requests in the Analyst Workstation with the scoring automatically pre-calculated by the evaluation service.
+- Approval or Rejection: Approves the request or adjusts the rate/initial installment according to the client's profile.
+- Portfolio Monitoring: Monitors installment payment events executed by the scheduled collections engine (EventBridge Scheduler).
+- Ownership Transfer: Validates the payment of the residual value (purchase option) and authorizes the issuance of the legal transfer of ownership certificate.
 
-## Criterios de Aceptacion del Usuario
-- Puede ver el historial crediticio simulado, RUC y detalles financieros del cliente en una sola vista.
-- Al aprobar el financiamiento, el sistema publica automáticamente el evento FinanciamientoAprobado en EventBridge.
-- El sistema rastrea de forma transparente el cumplimiento de las cuotas y habilita la opción de adquisición solo cuando el saldo adeudado es cero.
+## User Acceptance Criteria
+- She can see the simulated credit history, RUC, and financial details of the client in a single view.
+- Upon approving the financing, the system automatically publishes the FinanciamientoAprobado event on EventBridge.
+- The system transparently tracks installment compliance and enables the purchase option only when the outstanding balance is zero.

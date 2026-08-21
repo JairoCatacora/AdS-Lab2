@@ -1,29 +1,29 @@
-# Perfil de Usuario: Carlos (Proveedor de Maquinaria)
+# User Profile: Carlos (Machinery Supplier)
 
-## Informacion General
-- Nombre: Carlos Mendoza
-- Cargo: Director Comercial de Ventas Corporativas
-- Empresa: Concesionario de Maquinaria Pesada
-- Sector: Venta y Distribución de Equipos Industriales y de Construcción
+## General Information
+- Name: Carlos Mendoza
+- Position: Commercial Director of Corporate Sales
+- Company: Heavy Machinery Dealer
+- Sector: Sale and Distribution of Industrial and Construction Equipment
 
-## Perfil y Contexto
-Es responsable de cumplir con las metas de ventas mensuales de maquinaria pesada en el sector corporativo. Sus clientes potenciales frecuentemente quieren comprar sus máquinas, pero las ventas se caen porque las entidades financieras tradicionales tardan semanas en aprobar el crédito o imponen condiciones inflexibles.
+## Profile and Context
+He is responsible for meeting monthly heavy machinery sales targets in the corporate sector. His prospective clients frequently want to buy his machines, but sales fall through because traditional financial institutions take weeks to approve credit or impose inflexible conditions.
 
 ## Pain Points
-- Ventas caídas por falta de financiamiento: Pierde oportunidades comerciales porque sus clientes no logran financiamiento bancario rápido.
-- Incertidumbre en los pagos: Temor al riesgo de impago o demoras en la emisión de las Órdenes de Compra por parte de terceros.
-- Procesos manuales de entrega: Carga manual y envío físico de facturas, guías de remisión y actas de recepción a las empresas financiadoras.
+- Lost sales due to lack of financing: He loses business opportunities because his clients cannot secure fast bank financing.
+- Uncertainty in payments: Fear of default risk or delays in the issuance of Purchase Orders by third parties.
+- Manual delivery processes: Manual handling and physical shipping of invoices, delivery notes, and receipt certificates to financing companies.
 
-## Necesidades e Historia de Usuario
-Recibir Órdenes de compra digitales garantizadas por Lea$e y cargar los comprobantes de entrega en la plataforma, para cerrar ventas de forma inmediata, despachar los equipos con seguridad y asegurar el cobro total del activo a tiempo.
+## Needs and User Story
+Receive digital Purchase Orders guaranteed by Lea$e and upload delivery receipts on the platform, in order to close sales immediately, dispatch equipment securely, and ensure full payment for the asset on time.
 
-## Flujo de Interacción con Lea$e
-- Recepción de Orden: Recibe una notificación y la orden de compra oficial de Lea$e cuando el crédito del cliente Pedro es aprobado.
-- Despacho y Entrega: Despacha la maquinaria a la ubicación acordada con el cliente.
-- Evidencia Digital: Sube el acta de entrega firmada y la factura electrónica al Portal de Proveedores de Lea$e.
-- Cobro: Notifica el cumplimiento de la entrega para que Lea$e proceda con el desembolso correspondiente.
+## Interaction Flow with Lea$e
+- Order Receipt: Receives a notification and the official Purchase Order from Lea$e once client Pedro's credit is approved.
+- Dispatch and Delivery: Dispatches the machinery to the location agreed upon with the client.
+- Digital Evidence: Uploads the signed delivery certificate and the electronic invoice to the Lea$e Supplier Portal.
+- Collection: Notifies delivery completion so that Lea$e can proceed with the corresponding disbursement.
 
-## Criterios de Aceptacion del Usuario
-- El sistema emite automáticamente una orden de Compra estructurada tan pronto como el área de riesgo aprueba la solicitud.
-- Dispone de un canal digital para adjuntar el acta de recepción y la factura, desencadenando automáticamente el evento de entrega.
-- Recibe confirmación inmediata de que la documentación fue validada correctamente.
+## User Acceptance Criteria
+- The system automatically issues a structured Purchase Order as soon as the risk area approves the request.
+- He has a digital channel to attach the receipt certificate and the invoice, automatically triggering the delivery event.
+- He receives immediate confirmation that the documentation was validated correctly.
